@@ -4,8 +4,8 @@ Contributors: catchthemes, sakinshrestha, pratikshrestha
 Donate link: http://catchthemes.com/wp-plugins/catch-ids/
 Tags: catch-ids, simple, admin, wp-admin, show, ids, post, page, category, media, links, tag, user
 Requires at least: 3.5
-Tested up to: 4.3.1
-Stable tag: 1.2.5
+Tested up to: 4.4
+Stable tag: 1.2.6
 License: GNU General Public License, version 3 (GPLv3)
 License URI: http://www.gnu.org/licenses/gpl-3.0.txt
 
@@ -24,15 +24,15 @@ Auto Installation through WordPress admin panel
 1. Go to "Plugins => Add New"
 2. In Search Box type in "Catch IDs" and Search Plugins
 3. You will get "Catch IDs" in search result
-4. Click on "Install Now" and then "Activate" 
-5. Installation Completed. Now you will get ID's column in your post, page, category, tag and media panel   
+4. Click on "Install Now" and then "Activate"
+5. Installation Completed. Now you will get ID's column in your post, page, category, tag and media panel
 
 Manual Installation through FTP access
 1. Go to http://wordpress.org/plugins/catch-id/ and click on "Download"
-2. Then extract the zip file (catch-ids.zip) that you have downloaded 
-3. Using an FTP client to access your host web server. Go to /wp-content/plugins/ and upload the "catch-ids" folder 
+2. Then extract the zip file (catch-ids.zip) that you have downloaded
+3. Using an FTP client to access your host web server. Go to /wp-content/plugins/ and upload the "catch-ids" folder
 4. Then go to "Plugins" in your WordPress Admin Panel and click on "Activate"
-5. Installation Completed. Now you will get ID's column in your post, page, category, tag and media panel  
+5. Installation Completed. Now you will get ID's column in your post, page, category, tag and media panel
 
 == Screenshots ==
 
@@ -46,6 +46,9 @@ Manual Installation through FTP access
 
 
 == Changelog ==
+
+= 1.2.6
+* Compatibility check up to version 4.4
 
 = 1.2.5
 * Translation ready update
