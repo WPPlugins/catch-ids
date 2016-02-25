@@ -5,7 +5,7 @@ Donate link: http://catchthemes.com/wp-plugins/catch-ids/
 Tags: catch-ids, simple, admin, wp-admin, show, ids, post, page, category, media, links, tag, user, id, post id, page id, category id
 Requires at least: 3.5
 Tested up to: 4.4.2
-Stable tag: 1.3
+Stable tag: 1.4
 License: GNU General Public License, version 3 (GPLv3)
 License URI: http://www.gnu.org/licenses/gpl-3.0.txt
 
@@ -46,6 +46,9 @@ Manual Installation through FTP access
 
 
 == Changelog ==
+
+= 1.4 =
+* Bug Fixed: IDs not showing in category and tags page(Reported by wwkipday)
 
 = 1.3 =
 * Update: Made the ID column sortable

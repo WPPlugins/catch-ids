@@ -3,7 +3,7 @@
 Plugin Name: Catch IDs
 Plugin URI: http://catchthemes.com/wp-plugins/catch-ids/
 Description: Catch IDs is a simple and light weight plugin to show the Post ID, Page ID, Media ID, Links ID, Category ID, Tag ID and User ID in the Admin Section Table. This plugin was initially develop to support our themes features slider. Then we thought that this will be helpful to all the WordPress Admin Users. Just activate and catch IDs in your page, post, category, tag and media pages.
-Version: 1.3
+Version: 1.4
 License: GNU General Public License, version 3 (GPLv3)
 License URI: http://www.gnu.org/licenses/gpl-3.0.txt
 Author: Catch Themes
@@ -113,28 +113,36 @@ function catchids_add() {
 	add_action( 'manage_edit-link-categories_columns', 'catchids_column' );
 	add_filter( 'manage_link_categories_custom_column', 'catchids_return_value', 10, 3 );
 
-	// For Tags Management
+	// For Category, Tags and other custom taxonomies Management
 	foreach( get_taxonomies() as $taxonomy ) {
 		add_action( "manage_edit-${taxonomy}_columns" ,  'catchids_column' );
-		add_filter( "manage_${taxonomy}_custom_column" , 'catchids_value' , 10 , 3 );
-		add_filter( "manage_edit-${taxonomy}_sortable_columns" , 'catchids_column' );
+		add_filter( "manage_${taxonomy}_custom_column" , 'catchids_return_value' , 10 , 3 );
+		if( version_compare($GLOBALS['wp_version'], '3.0.999', '>') ) {
+			add_filter( "manage_edit-${taxonomy}_sortable_columns" , 'catchids_column' );
+		}
 	}
 
 	foreach( get_post_types() as $ptype ) {
-		add_action( "manage_edit-${ptype}_columns" ,        'catchids_column' );
+		add_action( "manage_edit-${ptype}_columns" , 'catchids_column' );
 		add_filter( "manage_${ptype}_posts_custom_column" , 'catchids_value' , 10 , 3 );
-		add_filter( "manage_edit-${ptype}_sortable_columns" , 'catchids_column' );
+		if( version_compare($GLOBALS['wp_version'], '3.0.999', '>') ) {
+			add_filter( "manage_edit-${ptype}_sortable_columns" , 'catchids_column' );
+		}
 	}
 
 	// For User Management
 	add_action( 'manage_users_columns', 'catchids_column' );
 	add_filter( 'manage_users_custom_column', 'catchids_return_value', 10, 3 );
-	add_filter( "manage_users_sortable_columns" , 'catchids_column' );
+	if( version_compare($GLOBALS['wp_version'], '3.0.999', '>') ) {
+		add_filter( "manage_users_sortable_columns" , 'catchids_column' );
+	}
 
 	// For Comment Management
 	add_action( 'manage_edit-comments_columns', 'catchids_column' );
 	add_action( 'manage_comments_custom_column', 'catchids_value', 10, 2 );
-	add_filter( "manage_edit-comments_sortable_columns" , 'catchids_column' );
+	if( version_compare($GLOBALS['wp_version'], '3.0.999', '>') ) {
+		add_filter( "manage_edit-comments_sortable_columns" , 'catchids_column' );
+	}
 }
 endif; // catchids_add
 add_action( 'admin_init', 'catchids_add' );
