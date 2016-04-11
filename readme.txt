@@ -4,8 +4,8 @@ Contributors: catchthemes, sakinshrestha, pratikshrestha
 Donate link: https://catchthemes.com/wp-plugins/catch-ids/
 Tags: catch-ids, simple, admin, wp-admin, show, ids, post, page, category, media, links, tag, user, id, post id, page id, category id
 Requires at least: 3.5
-Tested up to: 4.4.2
-Stable tag: 1.4.1
+Tested up to: 4.5
+Stable tag: 1.4.2
 License: GNU General Public License, version 3 (GPLv3)
 License URI: http://www.gnu.org/licenses/gpl-3.0.txt
 
@@ -46,6 +46,9 @@ Manual Installation through FTP access
 
 
 == Changelog ==
+
+= 1.4.2
+* Compatibility check up to version 4.5
 
 = 1.4.1 =
 * Changed: ID column width size to support upto 8 digit ids
