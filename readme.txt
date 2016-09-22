@@ -4,8 +4,8 @@ Contributors: catchthemes, sakinshrestha, pratikshrestha
 Donate link: https://catchthemes.com/wp-plugins/catch-ids/
 Tags: catch-ids, simple, admin, wp-admin, show, ids, post, page, category, media, links, tag, user, id, post id, page id, category id, tag id, media id
 Requires at least: 3.5
-Tested up to: 4.6
-Stable tag: 1.4.3
+Tested up to: 4.6.1
+Stable tag: 1.4.4
 License: GNU General Public License, version 3 (GPLv3)
 License URI: http://www.gnu.org/licenses/gpl-3.0.txt
 
@@ -46,6 +46,8 @@ Manual Installation through FTP access
 
 
 == Changelog ==
+= 1.4.4 =
+* Fixed: ID column display issue in mobile devices
 
 = 1.4.3
 * Compatibility check up to version 4.6
