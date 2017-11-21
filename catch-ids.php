@@ -3,7 +3,7 @@
 Plugin Name: Catch IDs
 Plugin URI: https://catchthemes.com/wp-plugins/catch-ids/
 Description: Catch IDs is a simple and light weight plugin to show the Post ID, Page ID, Media ID, Links ID, Category ID, Tag ID and User ID in the Admin Section Table. This plugin was initially develop to support our themes features slider. Then we thought that this will be helpful to all the WordPress Admin Users. Just activate and catch IDs in your page, post, category, tag and media pages.
-Version: 1.4.5
+Version: 1.4.7
 License: GNU General Public License, version 3 (GPLv3)
 License URI: http://www.gnu.org/licenses/gpl-3.0.txt
 Author: Catch Themes
@@ -13,7 +13,7 @@ Tags: catch-ids, simple, admin, wp-admin, show, ids, post, page, category, media
 */
 
 /*
-Copyright (C) 2012-2016 Catch Themes, (info@catchthemes.com)
+Copyright (C) 2012-2017 Catch Themes, (info@catchthemes.com)
 
 This program is free software; you can redistribute it and/or modify
 it under the terms of the GNU General Public License as published by
