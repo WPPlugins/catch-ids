@@ -5,7 +5,7 @@ Donate link: https://catchthemes.com/wp-plugins/catch-ids/
 Tags: catch-ids, simple, admin, wp-admin, show, ids, post, page, category, media, links, tag, user, id, post id, page id, category id, tag id, media id
 Requires at least: 4.5
 Tested up to: 4.9
-Stable tag: 1.4.7
+Stable tag: 1.4.8
 License: GNU General Public License, version 3 (GPLv3)
 License URI: http://www.gnu.org/licenses/gpl-3.0.txt
 
@@ -20,19 +20,24 @@ Check out our new modular plugin [Catch Web Tools](https://wordpress.org/plugins
 
 == Installation ==
 
-Auto Installation through WordPress admin panel
-1. Go to "Plugins => Add New"
-2. In Search Box type in "Catch IDs" and Search Plugins
-3. You will get "Catch IDs" in search result
-4. Click on "Install Now" and then "Activate"
-5. Installation Completed. Now you will get ID's column in your post, page, category, tag and media panel
+The easy way (via Dashboard) :
 
-Manual Installation through FTP access
-1. Go to https://wordpress.org/plugins/catch-id/ and click on "Download"
-2. Then extract the zip file (catch-ids.zip) that you have downloaded
-3. Using an FTP client to access your host web server. Go to /wp-content/plugins/ and upload the "catch-ids" folder
-4. Then go to "Plugins" in your WordPress Admin Panel and click on "Activate"
-5. Installation Completed. Now you will get ID's column in your post, page, category, tag and media panel
+* Go to Plugins > Add New
+* Type in the **Catch IDs** in Search Plugins box
+* Click Install Now to install the plugin
+* After Installation click activate to start using the **Catch IDs**
+* Go to **Catch IDs** from Dashboard menu
+* Now you will get ID's column in your post, page, category, tag and media panel
+
+Not so easy way (via FTP) :
+
+* Download the **Catch IDs**
+* Unarchive **Catch IDs** plugin
+* Copy folder with catch-ids.zip
+* Open the ftp \wp-content\plugins\
+* Paste the plug-ins folder in the folder
+* Go to admin panel => open item "Plugins" => activate **Catch IDs**
+* Go to **Catch IDs** from Dashboard menu
 
 == Screenshots ==
 
@@ -46,6 +51,10 @@ Manual Installation through FTP access
 
 
 == Changelog ==
+
+= 1.4.8
+* Compatibility check up to version 4.9.4
+* Added: Toggle ID column option to display in selected pages
 
 = 1.4.7
 * Compatibility check up to version 4.9

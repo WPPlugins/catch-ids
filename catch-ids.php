@@ -3,7 +3,7 @@
 Plugin Name: Catch IDs
 Plugin URI: https://catchthemes.com/wp-plugins/catch-ids/
 Description: Catch IDs is a simple and light weight plugin to show the Post ID, Page ID, Media ID, Links ID, Category ID, Tag ID and User ID in the Admin Section Table. This plugin was initially develop to support our themes features slider. Then we thought that this will be helpful to all the WordPress Admin Users. Just activate and catch IDs in your page, post, category, tag and media pages.
-Version: 1.4.7
+Version: 1.4.8
 License: GNU General Public License, version 3 (GPLv3)
 License URI: http://www.gnu.org/licenses/gpl-3.0.txt
 Author: Catch Themes
@@ -49,7 +49,7 @@ if ( ! function_exists( 'catchids_column' ) ):
 /**
  * Prepend the new column to the columns array
  */
-function catchids_column($cols) {
+function catchids_column( $cols ) {
 	$column_id = array( 'catchids' => __( 'ID', 'catch-ids' ) );
 	$cols = array_slice( $cols, 0, 1, true ) + $column_id + array_slice( $cols, 1, NULL, true );
 	return $cols;
@@ -105,9 +105,12 @@ if ( ! function_exists( 'catchids_add' ) ) :
  * Actions/Filters for various tables and the css output
  */
 function catchids_add() {
+	$options  = catchids_get_options();
 	// For Media Management
-	add_action( "manage_media_columns" ,        'catchids_column' );
-	add_filter( "manage_media_custom_column" , 'catchids_value' , 10 , 3 );
+	if( is_array( $options ) && array_key_exists( 'media', $options ) && ( 1 == $options['media'] )  ) {
+		add_action( "manage_media_columns" ,        'catchids_column' );
+		add_filter( "manage_media_custom_column" , 'catchids_value' , 10 , 3 );
+	}
 
 	// For Link Management
 	add_action( 'manage_link_custom_column', 'catchids_value', 10, 2 );
@@ -119,34 +122,198 @@ function catchids_add() {
 
 	// For Category, Tags and other custom taxonomies Management
 	foreach( get_taxonomies() as $taxonomy ) {
-		add_action( "manage_edit-${taxonomy}_columns" ,  'catchids_column' );
-		add_filter( "manage_${taxonomy}_custom_column" , 'catchids_return_value' , 10 , 3 );
-		if( version_compare($GLOBALS['wp_version'], '3.0.999', '>') ) {
-			add_filter( "manage_edit-${taxonomy}_sortable_columns" , 'catchids_column' );
+		if( is_array( $options ) && array_key_exists ( 'category', $options ) && ( 1 == $options['category'] )  ) {
+			add_action( "manage_edit-${taxonomy}_columns" ,  'catchids_column' );
+			add_filter( "manage_${taxonomy}_custom_column" , 'catchids_return_value' , 10 , 3 );
+			if( version_compare($GLOBALS['wp_version'], '3.0.999', '>') ) {
+				add_filter( "manage_edit-${taxonomy}_sortable_columns" , 'catchids_column' );
+			}
 		}
 	}
 
 	foreach( get_post_types() as $ptype ) {
-		add_action( "manage_edit-${ptype}_columns" , 'catchids_column' );
-		add_filter( "manage_${ptype}_posts_custom_column" , 'catchids_value' , 10 , 3 );
-		if( version_compare($GLOBALS['wp_version'], '3.0.999', '>') ) {
-			add_filter( "manage_edit-${ptype}_sortable_columns" , 'catchids_column' );
+		if( is_array( $options ) && array_key_exists ( $ptype, $options ) && ( 1 == $options[$ptype] ) ){
+			add_action( "manage_edit-${ptype}_columns" , 'catchids_column' );
+			add_filter( "manage_${ptype}_posts_custom_column" , 'catchids_value' , 10 , 3 );
+			if( version_compare($GLOBALS['wp_version'], '3.0.999', '>') ) {
+				add_filter( "manage_edit-${ptype}_sortable_columns" , 'catchids_column' );
+			}
 		}
 	}
 
 	// For User Management
-	add_action( 'manage_users_columns', 'catchids_column' );
-	add_filter( 'manage_users_custom_column', 'catchids_return_value', 10, 3 );
-	if( version_compare($GLOBALS['wp_version'], '3.0.999', '>') ) {
-		add_filter( "manage_users_sortable_columns" , 'catchids_column' );
+	if( is_array( $options ) && array_key_exists ( 'user', $options ) && ( 1 == $options['user'] )  ){
+		add_action( 'manage_users_columns', 'catchids_column' );
+		add_filter( 'manage_users_custom_column', 'catchids_return_value', 10, 3 );
+		if( version_compare($GLOBALS['wp_version'], '3.0.999', '>') ) {
+			add_filter( "manage_users_sortable_columns" , 'catchids_column' );
+		}
 	}
 
 	// For Comment Management
-	add_action( 'manage_edit-comments_columns', 'catchids_column' );
-	add_action( 'manage_comments_custom_column', 'catchids_value', 10, 2 );
-	if( version_compare($GLOBALS['wp_version'], '3.0.999', '>') ) {
-		add_filter( "manage_edit-comments_sortable_columns" , 'catchids_column' );
+	if( is_array( $options ) && array_key_exists ( 'comment', $options ) && ( 1 == $options['comment'] )  ){
+		add_action( 'manage_edit-comments_columns', 'catchids_column' );
+		add_action( 'manage_comments_custom_column', 'catchids_value', 10, 2 );
+		if( version_compare($GLOBALS['wp_version'], '3.0.999', '>') ) {
+			add_filter( "manage_edit-comments_sortable_columns" , 'catchids_column' );
+		}
 	}
 }
 endif; // catchids_add
 add_action( 'admin_init', 'catchids_add' );
+
+
+if ( ! function_exists( 'catchids_get_all_post_types' ) ) :
+function catchids_get_all_post_types() {
+	$post_types = get_post_types( array( 'public' => true ) ); 
+	$post_type_list = array();
+    foreach ( $post_types as $key => $value  ) {
+    	if( 'attachment' != $key ) {
+	    	$data = str_replace('-', ' ', $value);
+	    	$data = str_replace('_', ' ', $data);
+	    	$post_type_list[$key] = ucwords( $data );
+    	}
+    }
+    return $post_type_list;
+}
+endif; // catchids_get_all_post_types
+
+
+if ( ! function_exists( 'catchids_get_options' ) ) :
+function catchids_get_options() {
+	$defaults = catchids_default_options();
+	$options  = get_option( 'catchids_options', $defaults );
+
+	return wp_parse_args( $options, $defaults  ) ;
+}
+endif; // catchids_get_options
+
+
+if ( ! function_exists( 'catchids_default_options' ) ) :
+/**
+ * Return array of default options
+ *
+ * @since     1.0
+ * @return    array    default options.
+ */
+function catchids_default_options( $option = null ) {
+	$types = catchids_get_all_post_types();
+	foreach( $types as $key => $value ) {
+		$default_options[$key] = 1;
+	}
+	$default_options['category'] = 1;
+	$default_options['media'] = 1;
+	$default_options['user'] = 1;
+	$default_options['comment'] = 1;
+
+	if ( null == $option ) {
+		return apply_filters( 'catchids_options', $default_options );
+	}
+	else {
+		return $default_options[ $option ];
+	}
+}
+endif; // catchids_default_options
+
+
+if ( ! function_exists( 'catchids_add_plugin_settings_menu' ) ) :
+function catchids_add_plugin_settings_menu() {
+	add_menu_page(
+		esc_html__( 'Catch IDs', 'catch-ids' ), //page title
+		esc_html__( 'Catch IDs', 'catch-ids' ), //menu title
+		'edit_posts', //capability needed
+		'catch-ids', //menu slug (and page query url)
+		'catchids_settings',
+		'dashicons-editor-ol',
+		'99.01564'
+	);
+}
+endif; // catchids_add_plugin_settings_menu
+add_action( 'admin_menu', 'catchids_add_plugin_settings_menu' );
+
+
+if ( ! function_exists( 'catchids_settings' ) ) :
+function catchids_settings() {
+	$child_theme = false;
+	if ( ! current_user_can( 'edit_posts' ) ) {
+		wp_die( esc_html__( 'You do not have sufficient permissions to access this page.', 'catch-ids' ) );
+	}
+
+	require_once plugin_dir_path( __FILE__ ) . 'partials/dashboard-display.php';
+}
+endif; // catchids_settings
+
+
+if ( ! function_exists( 'catchids_register_settings' ) ) :
+/**
+ * Catch IDs: register_settings
+ * Catch IDs Register Settings
+ */
+function catchids_register_settings() {
+	register_setting(
+		'catchids-group',
+		'catchids_options',
+		'catchids_sanitize_callback'
+	);
+}
+endif; // catchids_register_settings
+add_action( 'admin_init', 'catchids_register_settings' );
+
+
+if ( ! function_exists( 'catchids_action_links' ) ) :
+/**
+ * Catch_IDs: catchids_action_links
+ * Catch_IDs Settings Link function callback
+ *
+ * @param arrray $links Link url.
+ *
+ * @param arrray $file File name.
+ */
+function catchids_action_links( $links, $file ) {
+	if ( $file === 'catch-ids/catch-ids.php' ) {
+		$settings_link = '<a href="' . esc_url( admin_url( 'admin.php?page=catch-ids' ) ) . '">' . esc_html__( 'Settings', 'catch-ids' ) . '</a>';
+
+		array_unshift( $links, $settings_link );
+	}
+	return $links;
+}
+endif; // catchids_action_links
+add_filter( 'plugin_action_links', 'catchids_action_links', 10, 2 );
+
+
+if ( ! function_exists( 'catchids_enqueue_styles' ) ) :
+function catchids_enqueue_styles() {
+	wp_enqueue_style( 'catchids-styles', plugin_dir_url( __FILE__ ) . 'css/catch-ids.css', array(), '1.0', 'all' );
+}
+endif; // catchids_enqueue_styles
+add_action( 'admin_enqueue_scripts', 'catchids_enqueue_styles' );
+
+
+if ( ! function_exists( 'catchids_enqueue_scripts' ) ) :
+function catchids_enqueue_scripts() {
+	wp_enqueue_script( 'catchids-scripts', plugin_dir_url( __FILE__ ) . 'js/catch-ids.js', array('jquery'), '1.0', false );
+}
+endif; // catchids_enqueue_scripts
+add_action( 'admin_enqueue_scripts', 'catchids_enqueue_scripts' );
+
+
+add_action( 'wp_ajax_catchids_switch', 'catchids_switch' );
+if ( ! function_exists( 'catchids_switch' ) ) :
+function catchids_switch() {
+	$value = ( 'true' == $_POST['value'] ) ? 1 : 0;
+
+	$option_name = $_POST['option_name'];
+
+	$option_value = catchids_get_options( 'catchids_options' );
+
+	$option_value[$option_name] = $value;
+
+	if( update_option( 'catchids_options', $option_value ) ) {
+    	echo $value;
+    } else {
+    	esc_html_e( 'Connection Error. Please try again.', 'catch-ids' );
+    }
+
+	wp_die(); // this is required to terminate immediately and return a proper response
+}
+endif; // catchids_switch
