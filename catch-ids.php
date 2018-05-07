@@ -1,19 +1,32 @@
 <?php
-/*
-Plugin Name: Catch IDs
-Plugin URI: https://catchthemes.com/wp-plugins/catch-ids/
-Description: Catch IDs is a simple and light weight plugin to show the Post ID, Page ID, Media ID, Links ID, Category ID, Tag ID and User ID in the Admin Section Table. This plugin was initially develop to support our themes features slider. Then we thought that this will be helpful to all the WordPress Admin Users. Just activate and catch IDs in your page, post, category, tag and media pages.
-Version: 1.4.8
-License: GNU General Public License, version 3 (GPLv3)
-License URI: http://www.gnu.org/licenses/gpl-3.0.txt
-Author: Catch Themes
-Author URI: https://catchthemes.com
-Text Domain: catch-ids
-Tags: catch-ids, simple, admin, wp-admin, show, ids, post, page, category, media, links, tag, user, id, post id, page id, category id
-*/
+/**
+ * The plugin bootstrap file
+ *
+ * This file is read by WordPress to generate the plugin information in the plugin
+ * admin area. This file also includes all of the dependencies used by the plugin,
+ * registers the activation and deactivation functions, and defines a function
+ * that starts the plugin.
+ *
+ * @link              catchplugins.com
+ * @since             1.0.0
+ * @package           Catch_IDs
+ *
+ * @wordpress-plugin
+ * Plugin Name:       Catch IDs
+ * Plugin URI:        https://catchplugins.com/plugins/catch-ids/
+ * Description:       Catch IDs is a simple and light weight plugin to show the Post ID, Page ID, Media ID, Links ID, Category ID, Tag ID and User ID in the Admin Section Table. This plugin was initially develop to support our themes features slider. Then we thought that this will be helpful to all the WordPress Admin Users. Just activate and catch IDs in your page, post, category, tag and media pages.
+ * Version:           1.5
+ * Author:            Catch Plugins
+ * Author URI:        catchplugins.com
+ * License:           GPL-3.0+
+ * License URI:       http://www.gnu.org/licenses/gpl-3.0.txt
+ * Text Domain:       catch-ids
+ * Tags: catch-ids, simple, admin, wp-admin, show, ids, post, page, category, media, links, tag, user, id, post id, page id, category id
+ * Domain Path:       /languages
+ */
 
 /*
-Copyright (C) 2012-2017 Catch Themes, (info@catchthemes.com)
+Copyright (C) 2012-2018 Catch Plugins, (info@catchplugins.com)
 
 This program is free software; you can redistribute it and/or modify
 it under the terms of the GNU General Public License as published by
@@ -40,7 +53,7 @@ add_action( 'plugins_loaded', 'catchids_load_textdomain' );
 
 
 /**
- * @package Catch Themes
+ * @package Catch Plugins
  * @subpackage Catch IDs
  * @since Catch IDs 1.0
  */
@@ -165,7 +178,7 @@ add_action( 'admin_init', 'catchids_add' );
 
 if ( ! function_exists( 'catchids_get_all_post_types' ) ) :
 function catchids_get_all_post_types() {
-	$post_types = get_post_types( array( 'public' => true ) ); 
+	$post_types = get_post_types( array( 'public' => true ) );
 	$post_type_list = array();
     foreach ( $post_types as $key => $value  ) {
     	if( 'attachment' != $key ) {
@@ -239,7 +252,7 @@ function catchids_settings() {
 		wp_die( esc_html__( 'You do not have sufficient permissions to access this page.', 'catch-ids' ) );
 	}
 
-	require_once plugin_dir_path( __FILE__ ) . 'partials/dashboard-display.php';
+	require_once plugin_dir_path( __FILE__ ) . 'partials/catch-ids-display.php';
 }
 endif; // catchids_settings
 
@@ -283,7 +296,10 @@ add_filter( 'plugin_action_links', 'catchids_action_links', 10, 2 );
 
 if ( ! function_exists( 'catchids_enqueue_styles' ) ) :
 function catchids_enqueue_styles() {
-	wp_enqueue_style( 'catchids-styles', plugin_dir_url( __FILE__ ) . 'css/catch-ids.css', array(), '1.0', 'all' );
+	if( isset( $_GET['page'] ) && 'catch-ids' == $_GET['page'] ) {
+		wp_enqueue_style( 'catchids-styles', plugin_dir_url( __FILE__ ) . 'css/catch-ids.css', array(), '1.0', 'all' );
+		wp_enqueue_style( 'catch-ids-dashboard-tabs', plugin_dir_url( __FILE__ ) . 'css/admin-dashboard.css', array(), '1.0', 'all' );
+	}
 }
 endif; // catchids_enqueue_styles
 add_action( 'admin_enqueue_scripts', 'catchids_enqueue_styles' );
@@ -291,7 +307,11 @@ add_action( 'admin_enqueue_scripts', 'catchids_enqueue_styles' );
 
 if ( ! function_exists( 'catchids_enqueue_scripts' ) ) :
 function catchids_enqueue_scripts() {
-	wp_enqueue_script( 'catchids-scripts', plugin_dir_url( __FILE__ ) . 'js/catch-ids.js', array('jquery'), '1.0', false );
+	if( isset( $_GET['page'] ) && 'catch-ids' == $_GET['page'] ) {
+		wp_enqueue_script( 'catch-ids-match-height', plugin_dir_url( __FILE__ ) . 'js/jquery.matchHeight.min.js', array( 'jquery' ), '1.0', false );
+		wp_enqueue_script( 'catchids-scripts', plugin_dir_url( __FILE__ ) . 'js/catch-ids.js', array( 'jquery', 'catch-ids-match-height' ), '1.0', false );
+	}
+
 }
 endif; // catchids_enqueue_scripts
 add_action( 'admin_enqueue_scripts', 'catchids_enqueue_scripts' );

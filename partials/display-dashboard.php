@@ -5,7 +5,7 @@
  *
  * This file is used to markup the admin-facing aspects of the plugin.
  *
- * @link       https://catchthemes.com
+ * @link       https://catchplugins.com
  * @since      1.0.0
  *
  * @package    Generate_Child_Theme
@@ -13,21 +13,16 @@
  */
 ?>
 
-<div id="catch-ids" class="catchids-main" aria-label="Main Content">
-    <?php
-        //Add header
-        require_once plugin_dir_path( dirname( __FILE__ ) ) . '/partials/header.php';
-    ?>
-
-    <div id="dashboard">
-        <div class="container">
-            <div id="plugin-description">
-                <p><?php esc_html_e( 'Catch IDs is a simple and light weight plugin to show the Post ID, Page ID, Media ID, Links ID, Category ID, Tag ID and User ID in the Admin Section Table.', 'generate-child-theme' ); ?></p>
-            </div>
-            <div class="module-container">
-                <?php 
+<div id="catch-ids" class="catchids-main">
+    <div class="content-wrapper">
+        <div class="header">
+            <h2><?php esc_html_e( 'Settings', 'catch-infinite-scroll-pro' ); ?></h2>
+        </div> <!-- .Header -->
+        <div class="content">
+            <div class="module-container catch-ids-options">
+                <?php
                     $options = catchids_get_options();
-                    $post_types = catchids_get_all_post_types(); 
+                    $post_types = catchids_get_all_post_types();
                     foreach ( $post_types as $key => $value ) :
                 ?>
                 <!-- Custom Post Types -->
@@ -92,12 +87,6 @@
                 </div><!-- .catch-modules -->
 
             </div><!-- .module-container -->
-
-        </div><!-- .container -->
-    </div> <!-- #dashboard -->
-
-    <?php
-        //Add footer
-        require_once plugin_dir_path( dirname( __FILE__ ) ) . '/partials/footer.php';
-    ?>
+        </div><!-- .content -->
+    </div> <!-- .content-wrapper -->
 </div> <!-- Main Content-->
