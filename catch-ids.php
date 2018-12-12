@@ -15,7 +15,7 @@
  * Plugin Name:       Catch IDs
  * Plugin URI:        https://catchplugins.com/plugins/catch-ids/
  * Description:       Catch IDs is a simple and light weight plugin to show the Post ID, Page ID, Media ID, Links ID, Category ID, Tag ID and User ID in the Admin Section Table. This plugin was initially develop to support our themes features slider. Then we thought that this will be helpful to all the WordPress Admin Users. Just activate and catch IDs in your page, post, category, tag and media pages.
- * Version:           1.5
+ * Version:           1.6
  * Author:            Catch Plugins
  * Author URI:        catchplugins.com
  * License:           GPL-3.0+
@@ -26,7 +26,7 @@
  */
 
 /*
-Copyright (C) 2012-2018 Catch Plugins, (info@catchplugins.com)
+Copyright (C) 2018 Catch Plugins, (info@catchplugins.com)
 
 This program is free software; you can redistribute it and/or modify
 it under the terms of the GNU General Public License as published by
@@ -46,6 +46,30 @@ along with this program.  If not, see <http://www.gnu.org/licenses/>.
  * Make plugin available for translation
  * Translations can be filed in the /languages/ directory
  */
+
+if ( !defined( 'ABSPATH' ) ) exit;
+
+
+// Define Version
+define( 'CATCH_IDS_VERSION', '1.6' );
+
+// The URL of the directory that contains the plugin
+if ( !defined( 'CATCH_IDS_URL' ) ) {
+	define( 'CATCH_IDS_URL', plugin_dir_url( __FILE__ ) );
+}
+
+
+// The absolute path of the directory that contains the file
+if ( !defined( 'CATCH_IDS_PATH' ) ) {
+	define( 'CATCH_IDS_PATH', plugin_dir_path( __FILE__ ) );
+}
+
+
+// Gets the path to a plugin file or directory, relative to the plugins directory, without the leading and trailing slashes.
+if ( !defined( 'CATCH_IDS_BASENAME' ) ) {
+	define( 'CATCH_IDS_BASENAME', plugin_basename( __FILE__ ) );
+}
+
 function catchids_load_textdomain() {
 	load_plugin_textdomain( 'catch-ids', false, plugin_basename( dirname( __FILE__ ) ) . '/languages' );
 }
@@ -337,3 +361,10 @@ function catchids_switch() {
 	wp_die(); // this is required to terminate immediately and return a proper response
 }
 endif; // catchids_switch
+/* Adds Catch Themes tab in Add theme page and Themes by Catch Themes in Customizer's change theme option. */
+require plugin_dir_path( __FILE__ ) . 'includes/our-themes.php';
+
+
+/* Adds Catch Plugins tab in Add theme page.  */
+require plugin_dir_path( __FILE__ ) . 'includes/our-plugins.php';
+

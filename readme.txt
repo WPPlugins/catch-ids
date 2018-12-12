@@ -4,7 +4,7 @@ Contributors: catchplugins, catchthemes, sakinshrestha, pratikshrestha, maheshma
 Donate link: https://catchplugins.com/plugins/catch-ids/
 Tags: catch-ids, simple, admin, wp-admin, show, ids, post, page, category, media, links, tag, user, id, post id, page id, category id, tag id, media id
 Requires at least: 4.5
-Tested up to: 4.9
+Tested up to: 5.0
 Stable tag: trunk
 License: GNU General Public License, version 3 (GPLv3)
 License URI: http://www.gnu.org/licenses/gpl-3.0.txt
@@ -51,6 +51,10 @@ Not so easy way (via FTP) :
 
 
 == Changelog ==
+= 1.6 (Released: December 12, 2018) =
+* Added: Catch Themes and Catch Plugins tabs in Add themes and Add plugins page respectively
+* Added: Themes by Catch Themes section under Themes panel in customizer
+* Compatibility check up to version 5.0
 
 = 1.5 (Released: May 07, 2018) =
 * Update: Moved domain from catchthemes.com to catchplugins.com

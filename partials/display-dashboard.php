@@ -8,8 +8,8 @@
  * @link       https://catchplugins.com
  * @since      1.0.0
  *
- * @package    Generate_Child_Theme
- * @subpackage Generate_Child_Theme/admin/partials
+ * @package    Catch_Ids
+ * @subpackage Catch_Ids/admin/partials
  */
 ?>
 
