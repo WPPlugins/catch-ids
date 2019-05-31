@@ -1,7 +1,27 @@
-<?php 
-/* Adds Catch Themes tab in Add Theme page to show all themes by Catch Themes in wordpress.org */
-if( ! function_exists( 'wp_ajax_custom_query_themes' ) ) {
-	function wp_ajax_custom_query_themes() {
+<?php
+
+Class CatchThemesThemePlugin {
+	public function __construct(){
+		remove_action( 'wp_ajax_query-themes', array( $this, 'wp_ajax_query_themes' ), 1 );
+		add_action( 'wp_ajax_query-themes', array( $this, 'wp_ajax_custom_query_themes' ), 1 );
+
+		add_action( 'admin_enqueue_scripts', array( $this, 'our_themes_script' ) );
+
+		if ( ! is_multisite() ) {
+			add_action( 'customize_register', array( $this, 'customize_register' ) );
+		}
+
+		global $wp_customize;
+		remove_action( 'wp_ajax_customize_load_themes', array( $wp_customize, 'handle_load_themes_request' ) );
+		add_action( 'wp_ajax_customize_load_themes', array( $this, 'handle_load_themes_request' ) );
+
+		add_filter( 'install_plugins_tabs', array( $this, 'add_our_plugins_tab' ), 1 );
+		add_filter( "install_plugins_table_api_args_catchplugins", array( $this, 'catchplugins' ), 1 );
+		add_action( 'install_plugins_catchplugins', array( $this, 'plugins_table' ) );
+	}
+
+	/* Adds Catch Themes tab in Add Theme page to show all themes by Catch Themes in wordpress.org */
+	public function wp_ajax_custom_query_themes() {
 		global $themes_allowedtags, $theme_field_defaults;
 
 		if ( ! current_user_can( 'install_themes' ) ) {
@@ -75,47 +95,34 @@ if( ! function_exists( 'wp_ajax_custom_query_themes' ) ) {
 
 		wp_send_json_success( $api );
 	}
-	remove_action( 'wp_ajax_query-themes', 'wp_ajax_query_themes', 1 );
-	add_action( 'wp_ajax_query-themes', 'wp_ajax_custom_query_themes', 1 );
-}
-
-if( ! function_exists( 'catchthemes_our_themes_script' ) ) {
-	function catchthemes_our_themes_script( $hook_suffix ) {
+	
+	public function our_themes_script( $hook_suffix ) {
 
 		if( 'theme-install.php' == $hook_suffix ) {
-			wp_enqueue_script( 'our-themes-script', CATCH_IDS_URL . '/js/our-themes.js', array( 'jquery' ), '2018-05-16' );
+			wp_enqueue_script( 'our-themes-script', plugin_dir_url( __FILE__ ) . '../js/our-themes.js', array( 'jquery' ), '2018-05-16' );
 		}
 	}
-	add_action( 'admin_enqueue_scripts', 'catchthemes_our_themes_script' );
-}
-
-
-/* Add Catch Themes Section in Theme in Customizer */
-if( ! function_exists( 'catchthemes_customize_register' ) ) {
-	function catchthemes_customize_register($wp_customize) {
+	
+	/* Add Catch Themes Section in Theme in Customizer */
+	public function customize_register($wp_customize) {
 		$wp_customize->add_section( new WP_Customize_Themes_Section( $wp_customize, 'catchthemes', array(
-			'title'       => __( 'Themes by CatchThemes', 'catch-web-tools' ),
+			'title'       => __( 'Themes by CatchThemes', 'catch-themes-demo-import' ),
 			'action'      => 'catchthemes',
 			'capability'  => 'install_themes',
 			'panel'       => 'themes',
 			'priority'    => 6,
 		) ) );
 	}
-	if ( ! is_multisite() ) {
-		add_action( 'customize_register', 'catchthemes_customize_register' );
-	}
-}
+	
 
-if( ! function_exists( 'catchthemes_handle_load_themes_request' ) ) {
-	global $wp_customize;
-	remove_action( 'wp_ajax_customize_load_themes', array( $wp_customize, 'handle_load_themes_request' ) );
-	add_action( 'wp_ajax_customize_load_themes', 'catchthemes_handle_load_themes_request' );
+
+	
 	/**
 	 * Load themes into the theme browsing/installation UI.
 	 * taken from wp-includes/cllass-wp-customize-manager.php
 	 * @since 4.9.0
 	 */
-	function catchthemes_handle_load_themes_request() {
+	public function handle_load_themes_request() {
 		check_ajax_referer( 'switch_themes', 'nonce' );
 		if ( ! current_user_can( 'switch_themes' ) ) {
 			wp_die( -1 );
@@ -229,9 +236,9 @@ if( ! function_exists( 'catchthemes_handle_load_themes_request' ) ) {
 				$theme->tags        = implode( ', ', $theme->tags );
 				$theme->stars       = wp_star_rating( array(
 					'rating' => $theme->rating,
-					'type' => 'percent',
+					'type'   => 'percent',
 					'number' => $theme->num_ratings,
-					'echo' => false,
+					'echo'   => false,
 				) );
 				$theme->num_ratings = number_format_i18n( $theme->num_ratings );
 				$theme->preview_url = set_url_scheme( $theme->preview_url );
@@ -270,17 +277,17 @@ if( ! function_exists( 'catchthemes_handle_load_themes_request' ) ) {
 			// Arguments for all queries.
 			$wporg_args = array(
 				'per_page' => 100,
-				'fields' => array(
+				'fields'   => array(
 					'screenshot_url' => true,
-					'description' => true,
-					'rating' => true,
-					'downloaded' => true,
-					'downloadlink' => true,
-					'last_updated' => true,
-					'homepage' => true,
-					'num_ratings' => true,
-					'tags' => true,
-					'parent' => true,
+					'description'    => true,
+					'rating'         => true,
+					'downloaded'     => true,
+					'downloadlink'   => true,
+					'last_updated'   => true,
+					'homepage'       => true,
+					'num_ratings'    => true,
+					'tags'           => true,
+					'parent'         => true,
 					// 'extended_author' => true, @todo: WordPress.org throws a 500 server error when this is here.
 				),
 			);
@@ -302,10 +309,10 @@ if( ! function_exists( 'catchthemes_handle_load_themes_request' ) ) {
 				array( 'a', 'abbr', 'acronym', 'code', 'pre', 'em', 'strong', 'div', 'p', 'ul', 'ol', 'li', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'img' ),
 				array()
 			);
-			$themes_allowedtags['a'] = array_fill_keys( array( 'href', 'title', 'target' ), true );
+			$themes_allowedtags['a']                = array_fill_keys( array( 'href', 'title', 'target' ), true );
 			$themes_allowedtags['acronym']['title'] = true;
-			$themes_allowedtags['abbr']['title'] = true;
-			$themes_allowedtags['img'] = array_fill_keys( array( 'src', 'class', 'alt' ), true );
+			$themes_allowedtags['abbr']['title']    = true;
+			$themes_allowedtags['img']              = array_fill_keys( array( 'src', 'class', 'alt' ), true );
 
 			// Prepare a list of installed themes to check against before the loop.
 			$installed_themes = array();
@@ -329,9 +336,9 @@ if( ! function_exists( 'catchthemes_handle_load_themes_request' ) ) {
 				$theme->tags        = implode( ', ', $theme->tags );
 				$theme->stars       = wp_star_rating( array(
 					'rating' => $theme->rating,
-					'type' => 'percent',
+					'type'   => 'percent',
 					'number' => $theme->num_ratings,
-					'echo' => false,
+					'echo'   => false,
 				) );
 				$theme->num_ratings = number_format_i18n( $theme->num_ratings );
 				$theme->preview_url = set_url_scheme( $theme->preview_url );
@@ -383,4 +390,59 @@ if( ! function_exists( 'catchthemes_handle_load_themes_request' ) ) {
 
 		wp_send_json_success( $themes );
 	}
+
+	/* Plugins */
+	/* Adds Catch Plugins tab in Add Plugin page to show all plugins by Catch Plugins in wordpress.org */
+	public function add_our_plugins_tab($tabs) {
+		// Add our filter here
+		$tabs['catchplugins'] = _x( 'Catch Plugins', 'Plugin Installer' );
+
+	    return $tabs;
+	}
+
+	public function catchplugins() {
+		/* From CORE Start */
+		global $paged, $tab;
+		wp_reset_vars( array( 'tab' ) );
+
+		$defined_class = new WP_Plugin_Install_List_Table();
+		$paged = $defined_class->get_pagenum();
+
+		$per_page = 30;
+		//$installed_plugins = catch_get_installed_plugins();
+
+		$args = array(
+			'page'     => $paged,
+			'per_page' => $per_page,
+			'fields'   => array(
+				'last_updated'    => true,
+				'icons'           => true,
+				'active_installs' => true
+			),
+			// Send the locale and installed plugin slugs to the API so it can provide context-sensitive results.
+			'locale' => get_user_locale(),
+			//'installed_plugins' => array_keys( $installed_plugins ),
+		);
+		/* From CORE End */
+
+		// Add author filter for our plugins
+		$args['author'] = 'catchplugins';
+
+		return $args;
+	}
+
+	public function plugins_table() {
+		global $wp_list_table;
+		printf(
+			'<p class="catch-plugins-list">' . __( 'You can use any of our free plugins or premium plugins from <a href="%s" target="_blank">Catch Plugins</a>' ) . '.</p>',
+			'https://catchplugins.com/'
+		);
+		?>
+		<form id="plugin-filter" method="post">
+			<?php $wp_list_table->display(); ?>
+		</form>
+		<?php
+	}
 }
+
+$catchthemes_theme_plugin = new CatchThemesThemePlugin();

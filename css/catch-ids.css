@@ -461,6 +461,19 @@
   100% { transform: rotate(360deg); }
 }
 
+/* Catch Themes & Plugins switch */
+#ctp-switch .switch {
+    position: relative;
+    display: inline-block;
+    width: 60px;
+    height: 34px;
+    top: 7px;
+}
+
+#ctp-switch.catchids-main .module-header {
+    background-color: transparent;
+}
+
 /*--------------------------------------------------------------
 # Other Products
 --------------------------------------------------------------*/

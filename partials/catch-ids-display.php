@@ -30,6 +30,35 @@
 
                 <?php require_once plugin_dir_path( dirname( __FILE__ ) ) . '/partials/display-dashboard.php'; ?>
 
+                <div id="ctp-switch" class="content-wrapper col-3 catchids-main">
+                    <div class="header">
+                        <h2><?php esc_html_e( 'Catch Themes & Catch Plugins Tabs', 'catch-ids' ); ?></h2>
+                    </div> <!-- .Header -->
+
+                    <div class="content">
+
+                        <p><?php echo esc_html__( 'If you want to turn off Catch Themes & Catch Plugins tabs option in Add Themes and Add Plugins page, please uncheck the following option.', 'catch-ids' ); ?>
+                        </p>
+                        <table>
+                            <tr>
+                                <td>
+                                    <?php echo esc_html__( 'Turn On Catch Themes & Catch Plugin tabs', 'catch-ids' );  ?>
+                                </td>
+                                <td>
+                                    <div class="module-header <?php echo $options['theme_plugin_tabs'] ? 'active' : 'inactive'; ?>">
+                                        <div class="switch">
+                                            <input type="checkbox" id="catchids_options[theme_plugin_tabs]" class="ctp-switch" rel="theme_plugin_tabs" <?php checked( true, $options['theme_plugin_tabs'] ); ?> >
+                                            <label for="catchids_options[theme_plugin_tabs]"></label>
+                                        </div>
+                                        <div class="loader"></div>
+                                    </div>
+                                </td>
+                            </tr>
+                        </table>
+                        
+                    </div>
+                </div><!-- .content-wrapper -->
+
             </div><!-- .dashboard -->
 
             <div id="features" class="wpcatchtab save">

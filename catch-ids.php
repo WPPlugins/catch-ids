@@ -15,7 +15,7 @@
  * Plugin Name:       Catch IDs
  * Plugin URI:        https://catchplugins.com/plugins/catch-ids/
  * Description:       Catch IDs is a simple and light weight plugin to show the Post ID, Page ID, Media ID, Links ID, Category ID, Tag ID and User ID in the Admin Section Table. This plugin was initially develop to support our themes features slider. Then we thought that this will be helpful to all the WordPress Admin Users. Just activate and catch IDs in your page, post, category, tag and media pages.
- * Version:           1.7
+ * Version:           1.8
  * Author:            Catch Plugins
  * Author URI:        catchplugins.com
  * License:           GPL-3.0+
@@ -51,7 +51,7 @@ if ( !defined( 'ABSPATH' ) ) exit;
 
 
 // Define Version
-define( 'CATCH_IDS_VERSION', '1.7' );
+define( 'CATCH_IDS_VERSION', '1.8' );
 
 // The URL of the directory that contains the plugin
 if ( !defined( 'CATCH_IDS_URL' ) ) {
@@ -242,6 +242,7 @@ function catchids_default_options( $option = null ) {
 	$default_options['media'] = 1;
 	$default_options['user'] = 1;
 	$default_options['comment'] = 1;
+	$default_options['theme_plugin_tabs'] = 1;
 
 	if ( null == $option ) {
 		return apply_filters( 'catchids_options', $default_options );
@@ -361,10 +362,33 @@ function catchids_switch() {
 	wp_die(); // this is required to terminate immediately and return a proper response
 }
 endif; // catchids_switch
-/* Adds Catch Themes tab in Add theme page and Themes by Catch Themes in Customizer's change theme option. */
-require plugin_dir_path( __FILE__ ) . 'includes/our-themes.php';
 
+add_action( 'wp_ajax_ctp_switch', 'ctp_switch' );
+if ( ! function_exists( 'ctp_switch' ) ) :
+function ctp_switch() {
+	$value = ( 'true' == $_POST['value'] ) ? 1 : 0;
 
-/* Adds Catch Plugins tab in Add theme page.  */
-require plugin_dir_path( __FILE__ ) . 'includes/our-plugins.php';
+	$option_name = $_POST['option_name'];
 
+	$option_value = catchids_get_options( 'catchids_options' );
+
+	$option_value[$option_name] = $value;
+
+	if( update_option( 'catchids_options', $option_value ) ) {
+    	echo $value;
+    } else {
+    	esc_html_e( 'Connection Error. Please try again.', 'catch-ids' );
+    }
+
+	wp_die(); // this is required to terminate immediately and return a proper response
+}
+endif; // catchids_switch
+
+$options = catchids_get_options();
+//print_r($options); die();
+if( 1 == $options['theme_plugin_tabs'] ) {
+	/* Adds Catch Themes tab in Add theme page and Themes by Catch Themes in Customizer's change theme option. */
+	if( ! class_exists( 'CatchThemesThemePlugin' ) && ! function_exists( 'add_our_plugins_tab' ) ) {
+		require plugin_dir_path( __FILE__ ) . 'includes/CatchThemesThemePlugin.php';
+	}
+}
