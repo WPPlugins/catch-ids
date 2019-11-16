@@ -15,7 +15,7 @@
  * Plugin Name:       Catch IDs
  * Plugin URI:        https://catchplugins.com/plugins/catch-ids/
  * Description:       Catch IDs is a simple and light weight plugin to show the Post ID, Page ID, Media ID, Links ID, Category ID, Tag ID and User ID in the Admin Section Table. This plugin was initially develop to support our themes features slider. Then we thought that this will be helpful to all the WordPress Admin Users. Just activate and catch IDs in your page, post, category, tag and media pages.
- * Version:           1.8
+ * Version:           1.9
  * Author:            Catch Plugins
  * Author URI:        catchplugins.com
  * License:           GPL-3.0+
@@ -51,7 +51,7 @@ if ( !defined( 'ABSPATH' ) ) exit;
 
 
 // Define Version
-define( 'CATCH_IDS_VERSION', '1.8' );
+define( 'CATCH_IDS_VERSION', '1.9' );
 
 // The URL of the directory that contains the plugin
 if ( !defined( 'CATCH_IDS_URL' ) ) {
@@ -391,4 +391,33 @@ if( 1 == $options['theme_plugin_tabs'] ) {
 	if( ! class_exists( 'CatchThemesThemePlugin' ) && ! function_exists( 'add_our_plugins_tab' ) ) {
 		require plugin_dir_path( __FILE__ ) . 'includes/CatchThemesThemePlugin.php';
 	}
+}
+
+/* Adds support link and review link in plugin page */
+// Only visible if the plugin is active
+add_filter( 'plugin_row_meta', 'catchids_add_plugin_meta_links', 10, 2 );
+function catchids_add_plugin_meta_links( $meta_fields, $file ){
+	if( $file == plugin_basename( __FILE__ )  ) {
+
+		$meta_fields[] = "<a href='https://catchplugins.com/support-forum/forum/catch-ids/' target='_blank'>Support Forum</a>";
+		$meta_fields[] = "<a href='https://wordpress.org/support/plugin/catch-ids/reviews#new-post' target='_blank' title='Rate'>
+		        <i class='ct-rate-stars'>"
+		  . "<svg xmlns='http://www.w3.org/2000/svg' width='15' height='15' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' class='feather feather-star'><polygon points='12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2'/></svg>"
+		  . "<svg xmlns='http://www.w3.org/2000/svg' width='15' height='15' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' class='feather feather-star'><polygon points='12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2'/></svg>"
+		  . "<svg xmlns='http://www.w3.org/2000/svg' width='15' height='15' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' class='feather feather-star'><polygon points='12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2'/></svg>"
+		  . "<svg xmlns='http://www.w3.org/2000/svg' width='15' height='15' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' class='feather feather-star'><polygon points='12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2'/></svg>"
+		  . "<svg xmlns='http://www.w3.org/2000/svg' width='15' height='15' viewBox='0 0 24 24' fill='none' stroke='currentColor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' class='feather feather-star'><polygon points='12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2'/></svg>"
+		  . "</i></a>";
+
+		$stars_color = "#ffb900";
+
+		echo "<style>"
+			. ".ct-rate-stars{display:inline-block;color:" . $stars_color . ";position:relative;top:3px;}"
+			. ".ct-rate-stars svg{fill:" . $stars_color . ";}"
+			. ".ct-rate-stars svg:hover{fill:" . $stars_color . "}"
+			. ".ct-rate-stars svg:hover ~ svg{fill:none;}"
+			. "</style>";
+	}
+
+	return $meta_fields;
 }
